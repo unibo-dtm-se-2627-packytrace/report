@@ -1,5 +1,5 @@
-title: Project work template
-description: A starter template for Software Engineering project work!
+title: “PackyTrace”
+description: "A consumer-oriented DPP (Digital Product Passport) web application for the food and beverage industry."
 remote_theme: pmarsceill/just-the-docs
 color_scheme: "light"
 search_enabled: true
