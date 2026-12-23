@@ -20,7 +20,7 @@ Here you should explain:
     - How do they interact with the system? Which devices are they using?
     - Does the system need to store user's data? Which data? Where?
     - Most likely, there will be multiple roles.
-    
+
 ## Product and purpose
 
 PackyTrace is a mobile-first web application for consumers of packaged food and beverages. A shopper scanning a milk carton may want to know where the milk came from and which parts of its journey have records. At home, the same person may want to remember which carton they opened or find local recycling instructions.
