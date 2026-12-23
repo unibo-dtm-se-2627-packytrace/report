@@ -8,7 +8,45 @@ nav_order: 3
 
 ## User stories
 
-- Write down [user stories](https://www.atlassian.com/agile/project-management/user-stories) to devise the main __personas__ (user roles) and the activities they will perform via the system to be developed.
+PackyTrace is designed for consumers who want to understand the products they purchase, manage food at home and make informed consumption and disposal decisions.
+
+The following user stories describe the main interactions between consumers and the application.
+
+### Product identification and transparency
+
+- **US-01** — As a consumer, I want to scan a QR code on a product package so that I can access its digital product passport without installing a dedicated application.
+
+- **US-02** — As a consumer, I want to access structured product information so that I can understand what I am purchasing.
+
+- **US-03** — As a health-conscious consumer, I want to inspect ingredients, nutritional values and declared allergens so that I can make informed purchasing decisions.
+
+### External traceability
+
+- **US-04** — As a consumer, I want to explore the journey of a product batch from its origin to distribution so that I can understand where it comes from.
+
+- **US-05** — As a consumer, I want to know how much of a product's journey is documented so that I can distinguish available information from missing information.
+
+### Personalization
+
+- **US-06** — As a consumer, I want to configure my preferences so that the application prioritizes information relevant to my interests.
+
+- **US-07** — As a consumer with dietary preferences, I want relevant ingredients and declared allergens to be highlighted so that I can identify information requiring my attention.
+
+### Internal traceability
+
+- **US-08** — As a household manager, I want to save purchased products in a personal inventory so that I can keep track of the food available at home.
+
+- **US-09** — As a household manager, I want to identify products approaching their recorded expiry dates so that I can plan consumption and reduce food waste.
+
+- **US-10** — As a household manager, I want to mark products as consumed or discarded so that my inventory reflects their current status.
+
+### Sustainability and recycling
+
+- **US-11** — As an environmentally conscious consumer, I want to identify the materials used in product packaging so that I can understand how to dispose of each component.
+
+- **US-12** — As a consumer, I want to receive recycling instructions relevant to my municipality so that I can follow local waste collection rules.
+
+- **US-13** — As an environmentally conscious consumer, I want to access available sustainability information so that I can consider environmental factors when purchasing products.
 
 ## Requirements analysis
 
