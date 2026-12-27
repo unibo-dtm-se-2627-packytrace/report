@@ -169,8 +169,7 @@ Traceability coverage measures documentation completeness. It does not establish
 
 Related user story: US-11.
 
-The system shall identify the available packaging
-components and their materials.
+The system shall identify the available packaging components and their materials.
 
 Acceptance criteria:
 
@@ -195,9 +194,7 @@ Acceptance criteria:
 
 Related user stories: US-06, US-16, US-19.
 
-The system shall allow authenticated consumers to
-configure their dietary preferences, allergens and
-information priorities.
+The system shall allow authenticated consumers to configure their dietary preferences, allergens and information priorities.
 
 Acceptance criteria:
 
@@ -210,8 +207,7 @@ Acceptance criteria:
 
 Related user stories: US-06, US-07.
 
-The system shall adapt the presentation of product
-information according to consumer preferences.
+The system shall adapt the presentation of product information according to consumer preferences.
 
 Acceptance criteria:
 
@@ -225,8 +221,7 @@ Acceptance criteria:
 
 Related user story: US-08.
 
-The system shall allow authenticated consumers to
-maintain a personal food inventory.
+The system shall allow authenticated consumers to maintain a personal food inventory.
 
 Acceptance criteria:
 
@@ -265,8 +260,7 @@ Acceptance criteria:
 
 Related user story: US-13.
 
-The system shall display available sustainability
-information associated with products and packaging.
+The system shall display available sustainability information associated with products and packaging.
 
 Acceptance criteria:
 
@@ -279,8 +273,7 @@ Acceptance criteria:
 
 Related user stories: US-14, US-15.
 
-The system shall support consumer registration,
-authentication and logout.
+The system shall support consumer registration, authentication and logout.
 
 Acceptance criteria:
 
@@ -294,8 +287,7 @@ Acceptance criteria:
 
 Related user stories: US-16, US-17, US-18.
 
-The system shall offer optional personalization during
-the initial authenticated consumer experience.
+The system shall offer optional personalization during the initial authenticated consumer experience.
 
 Acceptance criteria:
 
@@ -303,3 +295,137 @@ Acceptance criteria:
 - Consumers can save or skip personalization.
 - Returning consumers can access their saved preferences.
 - Consumers can return to the originally scanned product after authentication and onboarding without rescanning.
+
+### Non-functional requirements
+
+#### NFR-01 — Usability
+
+The application shall provide a straightforward consumer experience suitable for everyday product consultation.
+
+Acceptance criteria:
+
+- Consumers can access a product passport without mandatory registration.
+- Product identity, allergen information and recycling guidance are accessible within three interactions after opening a valid product passport.
+- Navigation remains consistent across consumer-facing pages.
+
+#### NFR-02 — Responsiveness
+
+The application shall support smartphone and desktop web browsers.
+
+Acceptance criteria:
+
+- Core product information remains readable at viewport widths of 360, 768 and 1440 pixels.
+- Core consumer pages do not require horizontal scrolling at the specified viewport widths.
+- Interactive elements remain accessible on touchscreens.
+
+#### NFR-03 — Performance
+
+The application shall provide timely access to product information under normal prototype operating conditions.
+
+Acceptance criteria:
+
+- At least 95% of product passport requests complete within two seconds across 50 consecutive requests in a documented local test environment.
+- Performance measurements are conducted using the same demonstration dataset and environment.
+
+#### NFR-04 — Data consistency
+
+The application shall maintain consistency between product, batch and traceability information.
+
+Acceptance criteria:
+
+- Invalid chronological relationships between production and expiry dates are rejected.
+- Traceability coverage remains between 0% and 100% whenever it can be calculated.
+- Duplicate journey documentation does not artificially increase coverage.
+- Consumer preferences do not modify shared product or batch records.
+
+#### NFR-05 — Privacy and access control
+
+The application shall protect personal preferences and household inventory information.
+
+Acceptance criteria:
+
+- Guest users cannot access private consumer records.
+- An authenticated consumer cannot access another consumer's personal inventory or preferences.
+- Consumers can remove their stored preferences.
+- Public product consultation does not require the disclosure of personal information.
+
+#### NFR-06 — Accessibility
+
+The application shall present product information in a manner accessible to consumers with different visual and interaction needs.
+
+Acceptance criteria:
+
+- Important warnings are communicated through text in addition to colour.
+- Core navigation supports keyboard interaction.
+- Product information remains readable when browser zoom is increased to 200%.
+- Interactive controls have descriptive labels.
+
+#### NFR-07 — Reliability and error handling
+
+The application shall handle invalid inputs and incomplete product information gracefully.
+
+Acceptance criteria:
+
+- Unknown product identifiers produce informative error messages.
+- Missing optional information does not prevent access to the remaining product passport.
+- Invalid input does not cause unhandled application errors during the defined validation scenarios.
+
+#### NFR-08 — Maintainability and testability
+
+The application shall support independent verification and modification of its business rules.
+
+Acceptance criteria:
+
+- Core domain rules can be tested independently of the graphical interface and persistent database.
+- Each implemented domain validation rule has at least one corresponding automated test.
+- The automated test suite and configured static analysis checks pass before integration.
+
+#### NFR-09 — Information transparency
+
+The application shall communicate the completeness and limitations of available product information.
+
+Acceptance criteria:
+
+- Unknown values are distinguishable from zero values.
+- Demonstration data is clearly identified.
+- Traceability coverage is accompanied by an explanation of its meaning.
+- Missing allergen information does not produce an assertion of product safety.
+
+### Implementation constraints
+
+PackyTrace is developed as an individual academic software engineering project.
+
+The implementation is constrained by the available development time, individual development resources and the educational objectives of the course.
+
+The prototype shall remain executable without requiring paid third-party services or access to proprietary industrial supply chain systems.
+
+Acceptance criteria:
+
+- The core application can be executed in a local development environment.
+- Demonstration product records are available without external commercial API credentials.
+- The installation and execution procedures are documented and reproducible.
+
+Specific architectural and technological decisions are discussed and justified in the Design section.
+
+### Glossary
+
+| Term | Definition |
+|---|---|
+| Digital Product Passport (DPP) | A structured digital record containing product-related information accessible to consumers. |
+| GTIN | Global Trade Item Number, an identifier used to distinguish trade items. |
+| QR Code | A two-dimensional barcode that can encode a web address for accessing product information. |
+| GS1 Digital Link | A standardized approach to representing GS1 identifiers in web addresses. |
+| Product | A commercial food or beverage item with a defined identity and characteristics. |
+| Batch | A production lot associated with a specific product. |
+| Batch number | An identifier distinguishing production lots of a product. |
+| Journey event | A documented activity associated with a stage of a product batch's supply chain journey. |
+| External traceability | The ability to inspect available information about product origin and supply chain activities. |
+| Internal traceability | Within PackyTrace, the tracking of purchased products throughout their household lifecycle. |
+| Traceability coverage | The percentage of distinct expected journey stages for which documentation is available. |
+| Consumer profile | A collection of personal preferences used to customize the consumer experience. |
+| Allergen | A substance capable of triggering an allergic reaction in susceptible individuals. |
+| Household inventory | A consumer's personal collection of purchased food and beverage items. |
+| My Fridge | The PackyTrace functionality supporting household inventory management. |
+| Packaging component | An individual physical element of product packaging, such as a carton, cap or label. |
+| Municipality | A local administrative area whose waste collection rules may determine applicable recycling instructions. |
+| Personalization | The adaptation of information presentation according to consumer preferences. |
