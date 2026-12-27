@@ -64,20 +64,17 @@ The following user stories describe the main interactions between consumers and 
 
 ## Requirements analysis
 
-- The requirements must explain **what** (not how) the software being produced should do.
-    - You should not focus on the particular problems, but exclusively on what you want the application to do.
-- Requirements must be clearly identified, and possibly numbered.
-- Requirements are divided into:
-    - **Functional**: some functionality the software should provide to the user.
-    - **Non-functional**: requirements that do not directly concern behavioral aspects, such as consistency, availability, security, efficiency, etc.
-    - **Implementation**: constrain the entire phase of system realization, for instance by requiring the use of a specific programming language and/or a specific software dependency.
-        - These constraints should be adequately justified by political / economic / administrative reasons (which must be written down)...
-        - ...otherwise, implementation choices should emerge *as a consequence of* design (and therefore described in the design section).
-- If there are domain-specific terms, these should be explained in a **glossary**.
-- Each requirement must have its own **acceptance criteria**.
-    - These will be important for the validation phase. 
+The requirements of PackyTrace are derived from the user stories and the consumer needs identified during the original innovation project.
 
-> You may consider adding a use-case diagram here (via PlantUML) to better visualize the requirements and their relationships
+The requirements analysis focuses on three complementary dimensions of the consumer experience:
+
+- External traceability, which enables consumers to explore product origins, production batches and documented supply chain stages.
+- Personalization, which allows consumers to prioritize product information according to their dietary preferences, allergens and sustainability interests.
+- Internal traceability, which supports the management of purchased products, expiry dates and household food inventory.
+
+The current project focuses on the business-to-consumer(B2C) perspective. Enterprise management, commercial analytics and integration with industrial supply chain systems are outside the scope of the initial prototype.
+
+Each requirement is assigned a unique identifier and associated with acceptance criteria to support subsequent software validation.
 
 ### Functional requirements
 
@@ -193,3 +190,116 @@ Acceptance criteria:
 - Disposal instructions are associated with individual packaging components.
 - Changing the municipality updates the applicable guidance.
 - Missing local instructions are explicitly indicated.
+
+#### FR-09 — Consumer preferences
+
+Related user stories: US-06, US-16, US-19.
+
+The system shall allow authenticated consumers to
+configure their dietary preferences, allergens and
+information priorities.
+
+Acceptance criteria:
+
+- Consumers can select multiple allergens.
+- Consumers can specify dietary preferences, including vegan and vegetarian preferences.
+- Consumers can modify or remove saved preferences.
+- Saved preferences remain available across login sessions.
+
+#### FR-10 — Personalized product information
+
+Related user stories: US-06, US-07.
+
+The system shall adapt the presentation of product
+information according to consumer preferences.
+
+Acceptance criteria:
+
+- Relevant product information is prioritized.
+- Matching declared allergens are highlighted.
+- Dietary compatibility is displayed when sufficient product information is available.
+- Insufficient information produces an unknown status.
+- Personalization preserves the original product and batch records.
+
+#### FR-11 — Household inventory management
+
+Related user story: US-08.
+
+The system shall allow authenticated consumers to
+maintain a personal food inventory.
+
+Acceptance criteria:
+
+- Consumers can add a product batch to their inventory.
+- Consumers can specify the quantity held.
+- Consumers can view and update inventory quantities.
+- Different batches of the same product remain distinguishable.
+- Consumers can remove inventory entries.
+
+#### FR-12 — Expiry reminders
+
+Related user story: US-09.
+
+The system shall identify inventory items approaching their recorded expiry dates.
+
+Acceptance criteria:
+
+- Consumers can view the recorded expiry date of each item.
+- Items within the configured reminder period are highlighted.
+- Items past their recorded expiry date are distinguishable.
+- Consumed and discarded items do not generate active reminders.
+
+#### FR-13 — Consumption and disposal tracking
+
+Related user story: US-10.
+
+The system shall allow consumers to record the consumption or disposal of household inventory items.
+
+Acceptance criteria:
+
+- Available items can be marked as consumed or discarded.
+- Updated statuses are retained across sessions.
+- Consumed and discarded items are excluded from available inventory quantities.
+
+#### FR-14 — Sustainability information
+
+Related user story: US-13.
+
+The system shall display available sustainability
+information associated with products and packaging.
+
+Acceptance criteria:
+
+- Available environmental characteristics are displayed.
+- The source of sustainability information is identified.
+- Demonstration data is distinguishable from verified data.
+- Missing sustainability information is explicitly indicated.
+
+#### FR-15 — Authentication and account management
+
+Related user stories: US-14, US-15.
+
+The system shall support consumer registration,
+authentication and logout.
+
+Acceptance criteria:
+
+- Consumers can create an account.
+- Registered consumers can log in and log out.
+- Invalid credentials prevent authentication.
+- Guest access remains available for public passports.
+- Personal inventories and preferences are accessible only to their respective account owners.
+
+#### FR-16 — Personalized onboarding
+
+Related user stories: US-16, US-17, US-18.
+
+The system shall offer optional personalization during
+the initial authenticated consumer experience.
+
+Acceptance criteria:
+
+- First-time users are offered preference configuration.
+- Consumers can save or skip personalization.
+- Returning consumers can access their saved preferences.
+- Consumers can return to the originally scanned product after authentication and onboarding without rescanning.
