@@ -78,3 +78,118 @@ The following user stories describe the main interactions between consumers and 
     - These will be important for the validation phase. 
 
 > You may consider adding a use-case diagram here (via PlantUML) to better visualize the requirements and their relationships
+
+### Functional requirements
+
+The functional requirements describe the capabilities expected from PackyTrace. Each requirement is associated with relevant user stories and acceptance criteria.
+
+#### FR-01 — Product identification
+
+Related user stories: US-01, US-14.
+
+The system shall identify a product through its product identifier and allow consumers to access its digital product passport through a QR-linked web address.
+
+Acceptance criteria:
+
+- A recognized product identifier retrieves the corresponding product.
+- An unknown identifier produces an informative message.
+- Product identifiers preserve leading zeros.
+- Consumers can access public product information without authentication.
+
+#### FR-02 — Product information
+
+Related user story: US-02.
+
+The system shall provide structured information about the identity and characteristics of a product.
+
+Acceptance criteria:
+
+- The product passport displays the product name, brand, category, quantity and GTIN.
+- Product names and brands cannot be blank.
+- Products with different identifiers can be distinguished.
+- Product information remains independent of individual consumer preferences.
+
+#### FR-03 — Ingredients and nutritional information
+
+Related user stories: US-02, US-03.
+
+The system shall provide available ingredient information and nutritional values for food and beverage products.
+
+Acceptance criteria:
+
+- Consumers can inspect the ingredient list.
+- Nutritional values include their measurement units and reference quantities.
+- Missing nutritional information is explicitly identified.
+
+#### FR-04 — Allergen information
+
+Related user stories: US-03, US-07.
+
+The system shall display declared allergens and highlight those matching the consumer's configured preferences.
+
+Acceptance criteria:
+
+- Declared allergens remain visible to all consumers.
+- Matching allergens are highlighted when preferences are available.
+- Missing allergen information is explicitly indicated.
+- The system does not interpret missing information as a guarantee of product safety.
+
+#### FR-05 — Batch identification and product journey
+
+Related user stories: US-04, US-05.
+
+The system shall distinguish production batches belonging to the same product and provide their available journey
+information.
+
+Acceptance criteria:
+
+- Each batch is associated with a product.
+- Each batch has a non-blank batch number.
+- Different batches of the same product can be distinguished.
+- The expiry date cannot precede the production date.
+- Missing origin information is explicitly represented.
+- Consumers can inspect documented journey stages, including available locations and dates.
+
+#### FR-06 — Traceability coverage
+
+Related user story: US-05.
+
+The system shall calculate the percentage of distinct expected journey stages for which documentation is available.
+
+Acceptance criteria:
+
+- Complete documentation produces 100% coverage.
+- Four documented stages out of six produce 66.7% coverage.
+- No documented stages produce 0% coverage when expected stages are defined.
+- Coverage is unavailable when no expected stages exist.
+- Duplicate stages are counted only once.
+- Unexpected stages do not increase coverage.
+- Consumer preferences do not change the calculated coverage.
+
+Traceability coverage measures documentation completeness. It does not establish product authenticity, safety or environmental performance.
+
+#### FR-07 — Packaging information
+
+Related user story: US-11.
+
+The system shall identify the available packaging
+components and their materials.
+
+Acceptance criteria:
+
+- Each documented component displays its material.
+- Products can contain multiple packaging components.
+- Unknown materials are explicitly identified.
+
+#### FR-08 — Local recycling guidance
+
+Related user story: US-12.
+
+The system shall provide packaging disposal instructions according to the selected municipality.
+
+Acceptance criteria:
+
+- Consumers can select a supported municipality.
+- Disposal instructions are associated with individual packaging components.
+- Changing the municipality updates the applicable guidance.
+- Missing local instructions are explicitly indicated.
