@@ -48,6 +48,20 @@ The following user stories describe the main interactions between consumers and 
 
 - **US-13** — As an environmentally conscious consumer, I want to access available sustainability information so that I can consider environmental factors when purchasing products.
 
+### Authentication and personalized access
+
+- **US-14** — As a consumer, I want to access a product passport without creating an account so that I can obtain product information immediately.
+
+- **US-15** — As a consumer, I want to register and log in so that I can retain my personal preferences and household inventory across sessions.
+
+- **US-16** — As a registered consumer, I want to configure my dietary preferences and allergens during my first login so that I can receive relevant product information.
+
+- **US-17** — As a registered consumer, I want to skip personalization and configure my preferences later so that I can access product information without unnecessary delays.
+
+- **US-18** — As a registered consumer, I want to return automatically to the product I originally scanned after completing authentication or personalization so that I do not need to scan the product again.
+
+- **US-19** — As a registered consumer, I want to update or delete my personal preferences so that I remain in control of my personal information.
+
 ## Requirements analysis
 
 - The requirements must explain **what** (not how) the software being produced should do.
