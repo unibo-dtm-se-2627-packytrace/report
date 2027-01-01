@@ -296,6 +296,53 @@ Acceptance criteria:
 - Returning consumers can access their saved preferences.
 - Consumers can return to the originally scanned product after authentication and onboarding without rescanning.
 
+#### FR-17 — Earn experience points
+
+The application shall award authenticated consumers experience points (XP) for eligible actions.
+
+Acceptance criteria:
+
+- A new account starts with 0 XP. Guests can still consult public passports and recycling guidance without registering.
+- Opening a valid batch passport through simulated scanning or manual lookup earns 5 XP. Both lookup methods share the same reward.
+- Opening available local disposal instructions for that batch earns 5 XP. Missing instructions earn no XP.
+- Marking an active fridge batch as consumed on or before its recorded expiry date earns 10 XP. A missing expiry date earns no consumption XP. Recording a discarded batch never deducts points.
+- Each action earns XP once per account, GTIN and batch number. Refreshing, repeating a request or removing and re-adding the same batch cannot earn the same reward again.
+- Failed actions leave the balance and history unchanged. Rewards do not alter shared product or batch information.
+
+#### FR-18 — Grow a virtual tree
+
+The application shall show each consumer's progress as a virtual tree on the Rewards page.
+
+Acceptance criteria:
+
+- The page shows total XP, the current stage and the XP needed for the next stage.
+- A seed represents 0–9 XP, a sprout 10–19 XP and a tree 20 XP or more. At the final stage, the page displays the completed milestone.
+- Each stage has a text label so that progress remains understandable without colour or illustrations.
+- The page explains that the tree represents in-app activity. It makes no claim that a real tree was planted, packaging was recycled or food waste was prevented.
+
+#### FR-19 — Complete a weekly challenge
+
+The application shall offer a weekly challenge that encourages consumers to use more than one product feature.
+
+Acceptance criteria:
+
+- The challenge requires two different eligible action types from FR-17 during the same week. A repeated action type cannot fill both places.
+- The Rewards page shows progress from 0/2 to 2/2. Only newly awarded actions count.
+- Weeks start on Monday at 00:00 in the Europe/Rome time zone. At the start of a new week, challenge progress resets. Previously earned XP and achievements remain available.
+- Completing the challenge unlocks one weekly badge. The badge grants no additional XP.
+
+#### FR-20 — Review achievements and activity
+
+The application shall provide a private record of earned XP and weekly badges.
+
+Acceptance criteria:
+
+- Each reward entry identifies the action, product, batch, date and points earned. Entries appear newest first.
+- Each weekly badge identifies its challenge week. Reopening the page cannot duplicate a badge.
+- The XP balance equals the sum of the consumer's reward entries and persists after logout and login.
+- Guests cannot read reward records. Changing accounts displays only the current consumer's history and achievements.
+- A new account sees an empty history and a suggestion to open a product passport.
+
 ### Non-functional requirements
 
 #### NFR-01 — Usability
